@@ -1,5 +1,7 @@
 import tkinter as tk
 
+memory = 0.0
+
 # =======================================
 # colors
 # =======================================
@@ -164,6 +166,65 @@ def percent():
     new_number = True
 
 
+def key_pressed(event):
+    key = event.keysym
+    character = event.char
+
+    # number (0... 9)
+    if character.isdigit():
+        click_number(character)
+
+    # operators
+    elif character in '+-*/':
+        click_operator(character)
+
+    # decimal point (',' or '.')
+    elif character in ('.', ','):
+        click_number('.')
+
+    # Enter = calcule
+    elif key == 'Return':
+        calcule()
+
+    # backspace = delete last digit
+    elif key == 'BackSpace':
+        delete_last()
+
+    # percent
+    elif character == '%':
+        percent()
+
+
+def memory_clear():
+    global memory
+    memory = 0.0
+
+
+def memory_recall():
+    global memory, new_number
+
+    display.delete(0, tk.END)
+
+    if memory.is_integer():
+        display.insert(0, int(memory))
+    else:
+        display.insert(0, memory)
+
+    new_number = True
+
+
+def memory_add():
+    global memory, new_number
+    memory += float(display.get())
+    new_number = True
+
+
+def memory_subtract():
+    global memory, new_number
+    memory -= float(display.get())
+    new_number = True  
+
+
 # =======================================
 # frame buttons
 # =======================================
@@ -181,6 +242,11 @@ for widget in frame.winfo_children():
     widget.destroy()
 
 buttons = [
+    ('MC', memory_clear),
+    ('MR', memory_recall),
+    ('M+', memory_add),
+    ('M-', memory_subtract),
+
     ('%', percent),
 #    ('CE', clear_entry),
     ('C', clear),
@@ -219,6 +285,8 @@ for txt, comand in buttons:
         color = OPERATOR_COLOR
     elif txt in ('C', '%', '⌫'):
         color = '#6b6b6b'
+    elif txt in ('MC', 'MR', 'M+', 'M-'):
+        color = '#4a4a4a'
     else:
         color = NUMBER_COLOR
 
@@ -248,23 +316,11 @@ for i in range(5):
     frame.rowconfigure(i, weight=1)
 
 
-# =======================================
-# button clear
-# =======================================
+# active number keypad
+window.bind('<Key>', key_pressed)
 
-#btn_clear = tk.Button(
-#    window,
-#    text='C',
-#    font=BTN_FONT,
-#    bg=OPERATOR_COLOR,
-#    fg=TXT_COLOR,
- #   activebackground=OPERATOR_COLOR,
- #   activeforeground=TXT_COLOR,
-#    bd=0,
-#    command=clear
-#).pack(fill='both', padx=10, pady=6)
-
-
+# set focus
+window.focus_set()
 
 # =======================================
 # loop
