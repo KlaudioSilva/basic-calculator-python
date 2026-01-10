@@ -1,3 +1,14 @@
+# =========================================
+# * M Y  P Y T H O N  C A L C U L A T O R *
+# =========================================
+# * Coding by Klaudio Silva               *
+# * Github: github.com/KlaudioSilva       *
+# =========================================
+
+# This is my clone of the Windows 10 Calculator. It's still a basic version and doesn't look very similar.
+# The code is in some places not very good sadly, I will be updating this so be on the
+# look out for new versions!
+
 import tkinter as tk
 import math
 
@@ -24,7 +35,7 @@ BTN_FONT = ("Segoe UI", 14)
 
 window = tk.Tk()
 window.title('Calculator Python v.1')
-window.geometry('340x450')
+window.geometry('340x530')
 window.resizable(False, False)
 window.configure(bg=BG_COLOR)
 
@@ -134,12 +145,12 @@ def delete_last():
         display.delete(len(txt) - 1, tk.END)
 
 
-#def clear_entry():
-#    global new_number
-#
-#    display.delete(0, tk.END)
-#    display.insert(0, '0')
-#    new_number = True
+def clear_entry():
+    global new_number
+
+    display.delete(0, tk.END)
+    display.insert(0, '0')
+    new_number = True
 
 
 def percent():
@@ -323,29 +334,29 @@ buttons = [
     ('M-', memory_subtract),
 
     ('%', percent),
-#    ('CE', clear_entry),
+    ('CE', clear_entry),
     ('C', clear),
     ('⌫', delete_last),
-    ('÷', lambda: click_operator('/')),
 
     ('7', lambda: click_number('7')),
     ('8', lambda: click_number('8')),
     ('9', lambda: click_number('9')),
-    ('x', lambda: click_operator('*')),
+    ('÷', lambda: click_operator('/')),
 
     ('4', lambda: click_number('4')),
     ('5', lambda: click_number('5')),
     ('6', lambda: click_number('6')),
-    ('-', lambda: click_operator('-')),
+    ('x', lambda: click_operator('*')),
 
     ('1', lambda: click_number('1')),
     ('2', lambda: click_number('2')),
     ('3', lambda: click_number('3')),
-    ('+', lambda: click_operator('+')),
+    ('-', lambda: click_operator('-')),
 
     ('0', lambda: click_number('0')),
     ('.', lambda: click_number('.')),
-    ('=', calcule)
+    ('=', calcule),
+    ('+', lambda: click_operator('+'))
 ]
 
 line = 0
@@ -358,7 +369,7 @@ for txt, comand in buttons:
         color = EQUALS_COLOR
     elif txt in '+-x÷':
         color = OPERATOR_COLOR
-    elif txt in ('C', '%', '⌫'):
+    elif txt in ('CE', 'C', '%', '⌫'):
         color = '#6b6b6b'
     elif txt in ('MC', 'MR', 'M+', 'M-'):
         color = '#4a4a4a'
@@ -371,7 +382,7 @@ for txt, comand in buttons:
         frame,
         text=txt,
         font=BTN_FONT,
-        width=6,
+        width=7,
         height=2,
         bg=color,
         fg=TXT_COLOR,
@@ -379,7 +390,7 @@ for txt, comand in buttons:
         activeforeground=TXT_COLOR,
         bd=0,
         command=comand
-    ).grid(row=line, column=columm, padx=4, pady=4, sticky='nsew')
+    ).grid(row=line, column=columm, padx=2, pady=2, sticky='nsew')
 
     columm += 1
     if columm > 3:
